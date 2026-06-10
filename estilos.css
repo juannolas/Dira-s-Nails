@@ -1,0 +1,159 @@
+/* --- 1. Estilos Generales --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #f4f4f4; 
+    line-height: 1.6;
+}
+
+/* --- 2. Estructura de Grid --- */
+.contenedor {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: #fff;
+    display: grid;
+    gap: 10px;
+    grid-template:
+        "header" auto
+        "nav" auto
+        "main" auto
+        "footer" auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.item { background: white; width: 100%; }
+
+/* Encabezado */
+.item-1 { grid-area: header; }
+.item-1 img { width: 100%; height: auto; display: block; }
+
+/* Menú - Mejorado */
+.item-2 { grid-area: nav; background-color: rgb(255, 0, 251); padding: 20px; }
+.item-2 ul { list-style: none; }
+.item-2 li { margin-bottom: 10px; }
+.item-2 a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: bold;
+    display: block;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.item-2 a:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+/* Contenido Principal */
+.item-4-historia { 
+    grid-area: main; 
+    padding: 30px; 
+}
+
+/* Footer - Ajuste de altura */
+.item-5 { 
+    grid-area: footer; 
+    background: rgb(211, 11, 168); 
+    padding: 15px; 
+    text-align: center; 
+    color: white; 
+    font-size: 0.9rem;
+}
+
+/* --- 3. Tarjetas de Valores y Productos --- */
+.contenedor-valores, .galeria-productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.valor-card, .producto-card {
+    width: 220px;
+    text-align: center;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.valor-card:hover, .producto-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.valor-card img, .producto-card img { 
+    width: 100%; 
+    height: 150px; 
+    object-fit: cover; 
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.precio { font-weight: bold; color: rgb(211, 11, 168); display: block; margin-top: 10px; }
+
+/* --- 4. Responsive --- */
+@media (min-width: 900px) {
+    .contenedor {
+        grid-template:
+            "header header" auto
+            "nav main" auto
+            "footer footer" auto / 250px auto;
+    }
+}
+
+/* --- Ajuste para las listas de Objetivos --- */
+.item-4-historia ul {
+    margin-left: 40px; /* Esto mueve toda la lista hacia la derecha */
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.item-4-historia li {
+    margin-bottom: 10px; /* Esto da espacio entre cada punto */
+}
+
+/* Estilos para la página de Objetivos */
+.item-4 {
+    padding: 30px;
+}
+
+.lista-objetivos {
+    margin-left: 50px;
+    margin-top: 15px;
+}
+
+.lista-objetivos li {
+    margin-bottom: 10px;
+}
+
+/* Contenedor flexible para alinear texto y mapa */
+.ubicacion-flex {
+    display: flex;
+    flex-wrap: wrap; /* Permite que se acomode si la pantalla es pequeña */
+    gap: 30px;
+    padding: 20px;
+    align-items: center;
+}
+
+/* El texto toma la mitad del espacio */
+.datos-contacto {
+    flex: 1;
+    min-width: 300px; /* Asegura que no se haga muy pequeño */
+}
+
+/* El mapa toma la otra mitad */
+.mapa {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Ajuste para que se vea bien en celulares */
+@media (max-width: 768px) {
+    .ubicacion-flex {
+        flex-direction: column;
+    }
+}

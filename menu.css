@@ -1,0 +1,28 @@
+.menuvertical {
+    list-style: none;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+.menuvertical li a {
+    display: block;
+    text-decoration: none;
+    color: aliceblue;
+    line-height: 20px;
+    padding: 10px 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.menuvertical li a:hover {
+    background: rgb(98, 189, 189);
+    color: rgb(17, 0, 255);
+}
+
+/* Estilo para el enlace de la página donde se encuentra el usuario */
+.menuvertical li.activo a {
+    background: rgb(255, 255, 255);
+    color: rgb(211, 11, 168);
+    font-weight: bold;
+    border-radius: 5px;
+}
